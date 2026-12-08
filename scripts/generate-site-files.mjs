@@ -3,7 +3,7 @@ import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 
 const SITE_URL = "https://kabir-jolly.github.io";
 const HOME_TITLE =
-  "Kabir Jolly | AI in healthcare, forward deployed engineering";
+  "Kabir Jolly";
 const DEFAULT_DESCRIPTION =
   "Kabir Jolly builds at the intersection of AI and healthcare at OpenEvidence, and writes about forward deployed engineering. Projects, experience, and writing.";
 // Bundle the app's prerender entry (posts registry + a route renderer) to a temp

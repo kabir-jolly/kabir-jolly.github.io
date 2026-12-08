@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export const SITE_URL = "https://kabir-jolly.github.io";
 const DEFAULT_TITLE =
-  "Kabir Jolly | AI in healthcare, forward deployed engineering";
+  "Kabir Jolly";
 const DEFAULT_DESCRIPTION =
   "Kabir Jolly builds at the intersection of AI and healthcare at OpenEvidence, and writes about forward deployed engineering. Projects, experience, and writing.";
 
