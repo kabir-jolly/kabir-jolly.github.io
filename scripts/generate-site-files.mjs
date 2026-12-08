@@ -215,7 +215,6 @@ await copyFile("dist/index.html", "dist/404.html");
 const homeHtml = withRouteMetadata(baseHtml, {
   title: HOME_TITLE,
   description: DEFAULT_DESCRIPTION,
-  image: "/assets/img/prof_pic.jpg",
   path: "/",
   type: "website",
   body: renderRoute("/"),
@@ -224,7 +223,6 @@ const homeHtml = withRouteMetadata(baseHtml, {
     "@type": "Person",
     name: "Kabir Jolly",
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/assets/img/prof_pic.jpg`,
     jobTitle: "Member of Technical Staff",
     worksFor: { "@type": "Organization", name: "OpenEvidence", url: "https://www.openevidence.com" },
     sameAs: [
