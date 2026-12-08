@@ -19,7 +19,7 @@ export const experiences: ExperienceType[] = [
     company: "Palantir",
   },
   {
-    title: "Software Engineering Fellow",
+    title: "Software Engineer",
     subtitle: "Pear VC",
     date: "11/2024 – 6/2025",
     description:
