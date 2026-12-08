@@ -18,16 +18,23 @@ const ScrollToTop = () => {
   return null;
 };
 
+// Router-free so the build can render it with a StaticRouter (see src/prerender.tsx).
+export const AppRoutes = () => (
+  <>
+    <ScrollToTop />
+    <NavBar />
+    <Routes>
+      <Route path="/" element={<Portfolio />} />
+      <Route path="/posts" element={<Posts />} />
+      <Route path="/:type/:slug" element={<BlogPost />} />
+    </Routes>
+  </>
+);
+
 function App() {
   return (
     <Router>
-      <ScrollToTop />
-      <NavBar />
-      <Routes>
-        <Route path="/" element={<Portfolio />} />
-        <Route path="/posts" element={<Posts />} />
-        <Route path="/:type/:slug" element={<BlogPost />} />
-      </Routes>
+      <AppRoutes />
     </Router>
   );
 }
