@@ -1,4 +1,5 @@
-import { Fragment } from "react";
+import { Fragment, useRef } from "react";
+import ReadingProgress from "./ReadingProgress";
 import { Link, useParams } from "react-router-dom";
 import { getPost } from "../data/posts";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -13,6 +14,7 @@ const linkLabel = { x: "X", linkedin: "LinkedIn" } as const;
 const BlogPost = () => {
   const { type, slug } = useParams<{ type: string; slug: string }>();
   const content = getPost(type, slug);
+  const article = useRef<HTMLElement>(null);
 
   // Called before the early return below to keep hook order stable.
   usePageMeta({
@@ -38,6 +40,7 @@ const BlogPost = () => {
 
   return (
     <div className="page">
+      <ReadingProgress target={article} />
       <header className="post-header">
         <Link to="/posts" className="post-back">
           ← All posts
@@ -62,7 +65,7 @@ const BlogPost = () => {
         </p>
       </header>
 
-      <main className="post-content">
+      <main className="post-content" ref={article}>
         <ContentComponent />
       </main>
 
