@@ -16,10 +16,7 @@ const Portfolio = () => {
         <div>
           <h1>Kabir Jolly</h1>
           <p className="home-role">
-            Member of Technical Staff at{" "}
-            <a href="https://www.openevidence.com" {...ext}>
-              OpenEvidence
-            </a>
+            Member of Technical Staff at OpenEvidence
           </p>
         </div>
         <ThemeToggle />
@@ -27,8 +24,9 @@ const Portfolio = () => {
 
       <div className="home-bio">
         <p>
-          I am currently building at the intersection of AI and healthcare at
-          OpenEvidence, the world's leading medical information platform.
+          I am currently building at the intersection of AI and healthcare at{" "}
+          <a href="https://www.openevidence.com" {...ext}>OpenEvidence</a>, the
+          world's leading medical information platform.
         </p>
         <p>
           I was formerly on the healthcare team at Palantir, where I built
@@ -51,7 +49,7 @@ const Portfolio = () => {
           class and did interpretable AI research at the Stanford Medical
           Center.
         </p>
-        <p className="muted">
+        <p>
           I am also a{" "}
           <a href="https://neo.com/scholars" {...ext}>Neo Scholar</a> and a
           Fellow at{" "}
