@@ -1,24 +1,30 @@
 import { build } from "esbuild";
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 
 const SITE_URL = "https://kabir-jolly.github.io";
+const HOME_TITLE =
+  "Kabir Jolly";
 const DEFAULT_DESCRIPTION =
-  "Personal site of Kabir Jolly — projects, experience, and writing.";
-const output = await build({
+  "Kabir Jolly builds at the intersection of AI and healthcare at OpenEvidence, and writes about forward deployed engineering. Projects, experience, and writing.";
+// Bundle the app's prerender entry (posts registry + a route renderer) to a temp
+// file inside the project so react and react-router resolve from node_modules.
+const PRERENDER_BUNDLE = "dist/.prerender.mjs";
+await build({
   bundle: true,
-  entryPoints: ["src/data/posts.ts"],
+  entryPoints: ["src/prerender.tsx"],
   format: "esm",
   jsx: "automatic",
   loader: { ".tsx": "tsx" },
   platform: "node",
-  write: false,
+  outfile: PRERENDER_BUNDLE,
+  logLevel: "error",
+  banner: {
+    js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);",
+  },
 });
-
-const bundledPosts = output.outputFiles[0].text;
-const postsModule = await import(
-  `data:text/javascript;base64,${Buffer.from(bundledPosts).toString("base64")}`
+const { postEntries, renderRoute } = await import(
+  new URL(`../${PRERENDER_BUNDLE}`, import.meta.url).href
 );
-const postEntries = postsModule.postEntries;
 const postUrls = postEntries.map(
   ({ type, slug }) => `${SITE_URL}/${type}/${slug}`
 );
@@ -68,7 +74,7 @@ function removeHeadElement(head, tagName, attribute, value) {
   return head.replace(pattern, "");
 }
 
-function withRouteMetadata(html, { title, description, image, path, type }) {
+function withRouteMetadata(html, { title, description, image, path, type, body, jsonLd }) {
   const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
   if (!headMatch) {
     throw new Error("Built index.html is missing a head element");
@@ -168,7 +174,16 @@ function withRouteMetadata(html, { title, description, image, path, type }) {
     );
   }
 
-  return html.replace(headMatch[1], head);
+  if (jsonLd) {
+    head += `\n    <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`;
+  }
+
+  let out = html.replace(headMatch[1], head);
+  if (body) {
+    // Function replacement avoids `$` patterns in the body being interpreted.
+    out = out.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  }
+  return out;
 }
 
 function buildPostHtml(baseHtml, post) {
@@ -178,6 +193,7 @@ function buildPostHtml(baseHtml, post) {
     image: post.ogImage,
     path: `/${post.type}/${post.slug}`,
     type: "article",
+    body: renderRoute(`/${post.type}/${post.slug}`),
   });
 }
 
@@ -187,12 +203,36 @@ function buildPostsHtml(baseHtml) {
     description: DEFAULT_DESCRIPTION,
     path: "/posts",
     type: "website",
+    body: renderRoute("/posts"),
   });
 }
 
 const baseHtml = await readFile("dist/index.html", "utf8");
 await mkdir("dist", { recursive: true });
+// The SPA fallback stays an empty shell: it serves unknown URLs.
 await copyFile("dist/index.html", "dist/404.html");
+
+const homeHtml = withRouteMetadata(baseHtml, {
+  title: HOME_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  type: "website",
+  body: renderRoute("/"),
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Kabir Jolly",
+    url: `${SITE_URL}/`,
+    jobTitle: "Member of Technical Staff",
+    worksFor: { "@type": "Organization", name: "OpenEvidence", url: "https://www.openevidence.com" },
+    sameAs: [
+      "https://x.com/kabirjolly_",
+      "https://github.com/kabir-jolly",
+      "https://linkedin.com/in/kabirjolly",
+    ],
+  },
+});
+await writeFile("dist/index.html", homeHtml);
 
 const postsHtml = buildPostsHtml(baseHtml);
 await mkdir("dist/posts", { recursive: true });
@@ -234,3 +274,32 @@ await writeFile(
   `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`
 );
 await writeFile("dist/sitemap.xml", sitemap);
+
+// RSS: one item per piece of writing, newest first.
+const feedItems = postEntries
+  .filter((post) => post.type === "writing")
+  .map((post) => {
+    const url = `${SITE_URL}/${post.type}/${post.slug}`;
+    return `  <item>
+    <title>${escapeXml(post.title)}</title>
+    <link>${escapeXml(url)}</link>
+    <guid>${escapeXml(url)}</guid>
+    <description>${escapeXml(post.subtitle ?? DEFAULT_DESCRIPTION)}</description>
+  </item>`;
+  })
+  .join("\n");
+await writeFile(
+  "dist/feed.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Kabir Jolly: writing</title>
+  <link>${SITE_URL}/</link>
+  <description>${escapeXml(DEFAULT_DESCRIPTION)}</description>
+${feedItems}
+</channel>
+</rss>
+`
+);
+
+await rm(PRERENDER_BUNDLE, { force: true });

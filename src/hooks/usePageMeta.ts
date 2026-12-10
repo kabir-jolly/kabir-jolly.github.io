@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 
 export const SITE_URL = "https://kabir-jolly.github.io";
-const DEFAULT_TITLE = "Kabir Jolly";
+const DEFAULT_TITLE =
+  "Kabir Jolly";
 const DEFAULT_DESCRIPTION =
-  "Personal site of Kabir Jolly — projects, experience, and writing.";
+  "Kabir Jolly builds at the intersection of AI and healthcare at OpenEvidence, and writes about forward deployed engineering. Projects, experience, and writing.";
 
 interface PageMeta {
   title?: string;
