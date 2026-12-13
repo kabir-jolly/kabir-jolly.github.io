@@ -411,3 +411,435 @@ a.row-title:hover {
     transition: transform 90ms linear;
   }
 }
+
+
+/* ------------------------------------------------------------------
+   Post design language (see docs/post-design-language.md)
+   Rust (= --link) is the one accent. Everything else is warm neutral.
+   ------------------------------------------------------------------ */
+:root {
+  --accent: var(--link);
+  --accent-soft: #f6ebe8;
+  --surface: #f6f4f0;
+  --paper: #f6f4f0;
+}
+:root[data-theme="dark"] {
+  --accent-soft: #2a1c19;
+  --surface: #1c1b1a;
+  --paper: #e6e1d9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --accent-soft: #2a1c19;
+    --surface: #1c1b1a;
+    --paper: #e6e1d9;
+  }
+}
+
+.label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.post-sections > h2,
+.post-sections > h3 {
+  clear: both;
+}
+
+/* Figures: diagrams sit on a paper plate (white backgrounds melt into
+   it, so they don't glare in dark mode); photos sit bare. */
+.post-content .pf {
+  margin: 24px auto 28px;
+}
+.pf-medium {
+  max-width: 520px;
+}
+.pf-small {
+  max-width: 340px;
+}
+.pf-frame {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.post-content .pf img {
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+}
+.post-content .pf-plate img {
+  border-radius: 4px;
+}
+:root[data-theme="dark"] .post-content .pf-plate img {
+  filter: brightness(0.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .post-content .pf-plate img {
+    filter: brightness(0.9);
+  }
+}
+.post-content .pf-photo img {
+  border-radius: 8px;
+}
+.pf-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: var(--cols);
+  align-items: end;
+}
+.pf-cell-label {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pf-col-head,
+.pf-row-label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.post-content .pf figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--muted);
+}
+
+/* Text wraps beside a small figure on wide screens. */
+.post-content .pf-float-right {
+  float: right;
+  width: 44%;
+  margin: 6px 0 16px 28px;
+}
+
+/* Steps: the same pair of plots at each stage of processing. */
+.pf-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+.pf-col-head {
+  font-weight: 600;
+  color: var(--ink);
+}
+.pf-row-label {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* A flow of steps drawn as text, joined by rust arrows. */
+.post-content .post-flow-figure {
+  margin: 24px 0 28px;
+  clear: both;
+}
+.post-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.post-sections ul.post-flow > li {
+  padding: 0;
+  margin: 0;
+}
+.post-sections ul.post-flow > li::before {
+  content: none;
+}
+.post-flow-step {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.post-flow-step:last-child {
+  font-weight: 600;
+}
+.post-flow-arrow {
+  width: 18px;
+  height: 10px;
+  margin: 0 6px;
+  color: var(--accent);
+  flex: none;
+}
+
+/* At a glance: the facts of a project in one quiet strip. */
+.post-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 36px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.post-facts dt {
+  color: var(--muted);
+}
+.post-facts dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Lists in posts: a short rust dash instead of a grey dot. */
+.post-sections ul {
+  list-style: none;
+  padding-left: 0;
+}
+.post-sections ul > li {
+  position: relative;
+  padding-left: 22px;
+}
+.post-sections ul > li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.85em;
+  width: 10px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+/* An attachment (poster, paper, slides) as a small linked card. */
+.post-attachment {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  clear: both;
+}
+.post-attachment:hover {
+  background: var(--accent-soft);
+}
+.post-content .post-attachment img {
+  width: 112px;
+  height: 75px;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+}
+.post-attachment-title {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.post-attachment-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .post-content .pf-float-right {
+    float: none;
+    width: auto;
+    max-width: 340px;
+    margin: 24px auto 28px;
+  }
+  .pf-grid,
+  .pf-steps {
+    gap: 8px;
+  }
+}
+
+/* Loudness pipeline diagram (LoudnessFlow). */
+.lf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lf-box {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.lf-result {
+  fill: var(--accent);
+}
+.lf-text {
+  fill: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.lf-result + .lf-text,
+.lf-result ~ .lf-text {
+  fill: var(--bg);
+  font-weight: 600;
+}
+.lf-arrow {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.lf-head {
+  fill: var(--accent);
+}
+
+.post-content .pf.lf {
+  margin: 32px 0 44px;
+}
+
+/* Shared diagram parts (Diagrams.tsx). */
+.lf-group {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+.lf-bar {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+.lf-label,
+.lf-var {
+  fill: var(--muted);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.lf-var {
+  fill: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+}
+.lf-sub {
+  font-size: 11px;
+}
+.lf-text-strong {
+  font-weight: 600;
+}
+.lf-result ~ .lf-text-strong {
+  fill: var(--bg);
+}
+.lf-scroll {
+  overflow-x: auto;
+}
+.post-content .pf.lf-wide {
+  margin: 28px 0 36px;
+}
+
+/* Numbered steps. */
+.post-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.post-steps > li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.post-steps-n {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* Tables. */
+.post-table-scroll {
+  overflow-x: auto;
+}
+.post-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.post-table th {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+.post-table td {
+  padding: 7px 12px 7px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.post-table .r {
+  text-align: right;
+}
+.post-table code {
+  font-size: 13.5px;
+}
+
+@media (max-width: 600px) {
+  .post-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lf-wide svg {
+    min-width: 560px;
+  }
+}
+
+.post-table-fit .post-table {
+  width: auto;
+  min-width: 60%;
+}
+.post-table-fit .post-table th,
+.post-table-fit .post-table td {
+  padding-right: 28px;
+}
+
+.lf-text-sm {
+  font-size: 13.5px;
+}
+
+.post-content ol.post-steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.post-content .post-steps > li + li {
+  margin-top: 0;
+}

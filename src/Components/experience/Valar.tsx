@@ -1,12 +1,13 @@
-import PostFigure from "../PostFigure";
+import { Figure } from "../PostBlocks";
 
 const Valar = () => {
   return (
-    <article>
+    <article className="post-sections">
       <div>
-        <PostFigure
-          src="/assets/img/valar/valar1.png"
-          alt="Valar Labs logo with the tagline AI to Make Oncologists Smarter"
+        <Figure
+          size="medium"
+          kind="photo"
+          images={[{ src: "/assets/img/valar/valar1.png", alt: "Valar Labs logo with the tagline AI to Make Oncologists Smarter" }]}
         />
 
         <p>
@@ -38,9 +39,14 @@ const Valar = () => {
       <h2>Key Projects</h2>
       <div>
         <div>
-          <PostFigure
-            src="/assets/img/valar/valar2.png"
-            alt="Two stained whole-slide tissue image patches, labeled a and b"
+          <Figure
+            kind="photo"
+            size="medium"
+            images={[
+              { src: "/assets/img/valar/v2/tissue-a.png", alt: "Stained whole-slide tissue image patch" },
+              { src: "/assets/img/valar/v2/tissue-b.png", alt: "Second stained whole-slide tissue image patch" },
+            ]}
+            caption="Patches from stained whole-slide tissue images."
           />
 
           <h3>

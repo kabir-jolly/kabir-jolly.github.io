@@ -341,11 +341,13 @@ const FDEManual = () => {
       </p>
 
       <PostFigure
-        src="/assets/img/fde/pave-fde-growth.png"
+        src="/assets/img/fde/v2/pave-fde-growth.png"
         alt="Line chart titled 'New Potential Job on the Rise: The Forward Deployed Engineer (FDE)' showing the percentage of companies with an FDE role rising from 0.34% in January 2023 to 1.24% in September 2025"
         caption={
           <>
-            Image / data courtesy of{" "}
+            The rise of the forward deployed engineer: the share of companies
+            with an FDE role, January 2023 to September 2025, across 10,083
+            companies. Image / data courtesy of{" "}
             <a
               href="https://www.pave.com/blog-posts/forward-deployed-engineer-on-the-rise"
               target="_blank"
