@@ -1,19 +1,10 @@
-import { Attachment, Facts, Figure, Flow, StepsFigure } from "../PostBlocks";
+import { Figure, Flow, StepsFigure } from "../PostBlocks";
 
 const img = (name: string) => `/assets/img/wehab/${name}`;
 
 const Wehab = () => {
   return (
     <article className="post-sections">
-      <Facts
-        items={[
-          ["Role", "CURIS research fellow"],
-          ["Lab", <a href="https://wehab.stanford.edu/">Stanford Wehab Lab</a>],
-          ["When", "Summer 2021"],
-          ["Built", "PPG retainer, mic rig"],
-        ]}
-      />
-
       <p>
         I spent the summer after my freshman year working at the Stanford
         Psychophysiology Lab (<a href="https://wehab.stanford.edu/">Wehab Lab</a>)
@@ -81,16 +72,6 @@ const Wehab = () => {
         caption="How the nasal cycle is measured today. Images: Pownell et al. 1997; GM Instruments."
       />
 
-      <Figure
-        float="right"
-        images={[
-          {
-            src: img("v2/sensor-placement.png"),
-            alt: "Diagram of the roof of the mouth with the two sensor positions circled over the palatine arteries",
-          },
-        ]}
-        caption="Sensor placement on the palatine arteries."
-      />
 
       <p>
         We aim to create a self-contained retainer that uses
@@ -103,6 +84,17 @@ const Wehab = () => {
         Our goal is prototypes that are portable enough for long-term data
         collection, cost effective, and comfortable and non-invasive.
       </p>
+
+      <Figure
+        size="small"
+        images={[
+          {
+            src: img("v2/sensor-placement.png"),
+            alt: "Diagram of the roof of the mouth with the two sensor positions circled over the palatine arteries",
+          },
+        ]}
+        caption="Sensor placement on the palatine arteries."
+      />
 
       <h2>Methodology and Results</h2>
 
@@ -119,9 +111,10 @@ const Wehab = () => {
       <Figure
         kind="photo"
         images={[
-          { src: img("v2/wax-prototype.png"), alt: "Red dental wax mold with two PPG sensors", label: "Wax prototype" },
-          { src: img("v2/retainer-prototype.png"), alt: "Clear retainer with two PPG sensors", label: "Retainer prototype" },
+          { src: img("v2/wax-prototype.png"), alt: "Red dental wax mold with two PPG sensors" },
+          { src: img("v2/retainer-prototype.png"), alt: "Clear retainer with two PPG sensors" },
         ]}
+        caption="The dental wax prototype (left) and the clear retainer (right)."
       />
 
       <Figure
@@ -129,15 +122,15 @@ const Wehab = () => {
           {
             src: img("v2/ppg-right.png"),
             alt: "PPG trace where the red (right) sensor has the larger amplitude",
-            label: "Right (red) sensor stronger: left nostril dominant?",
+            label: "Right sensor stronger",
           },
           {
             src: img("v2/ppg-left.png"),
             alt: "PPG trace where the blue (left) sensor has the larger amplitude",
-            label: "Left (blue) sensor stronger: right nostril dominant?",
+            label: "Left sensor stronger",
           },
         ]}
-        caption="PPG readings from two trials. We read the sensor with the larger amplitude as a sign of which nostril was dominant."
+        caption="PPG readings from two trials. We took the stronger sensor as a sign that the opposite nostril was dominant."
       />
 
       <h3>Phase 2: Nostril dominance detection with a microphone</h3>
@@ -168,7 +161,6 @@ const Wehab = () => {
           { name: "Summation" },
           { name: "Loudness", note: "LUFS" },
         ]}
-        caption="From a recording to a single loudness value."
       />
 
       <StepsFigure
@@ -248,12 +240,11 @@ const Wehab = () => {
         </li>
       </ul>
 
-      <Attachment
-        href={img("curis_poster.png")}
-        thumb={img("curis_poster.png")}
-        title="Research poster presented at the CURIS symposium"
-        meta="Open full poster ↗"
-      />
+      <p>
+        <a href={img("curis_poster.png")} target="_blank" rel="noopener noreferrer">
+          CURIS symposium poster ↗
+        </a>
+      </p>
     </article>
   );
 };

@@ -95,9 +95,9 @@ export const StepsFigure = ({
 );
 
 const Arrow = () => (
-  <svg className="post-flow-arrow" viewBox="0 0 28 10" aria-hidden="true">
+  <svg className="post-flow-arrow" viewBox="0 0 18 10" aria-hidden="true">
     <path
-      d="M1 5h24M21 1l4 4-4 4"
+      d="M1 5h16M13 1l4 4-4 4"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
@@ -120,10 +120,8 @@ export const Flow = ({ steps, caption }: FlowProps) => (
       {steps.map((s, i) => (
         <li className="post-flow-step" key={s.name}>
           {i > 0 && <Arrow />}
-          <span className="post-flow-box">
-            {s.name}
-            {s.note && <small>{s.note}</small>}
-          </span>
+          {s.name}
+          {s.note && ` (${s.note})`}
         </li>
       ))}
     </ul>
