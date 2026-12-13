@@ -161,3 +161,66 @@ export const Attachment = ({ href, thumb, title, meta }: AttachmentProps) => (
     </span>
   </a>
 );
+
+/** The loudness pipeline, laid out like the original poster diagram:
+    two rows of boxes zig-zagging left to right. Drawn as inline SVG so it
+    takes the site's colours and fonts. */
+export const LoudnessFlow = ({ caption }: { caption?: ReactNode }) => {
+  const W = 120;
+  const H = 48;
+  const box = (x: number, y: number, lines: string[], result = false) => (
+    <g key={lines[0]}>
+      <rect
+        x={x}
+        y={y}
+        width={W}
+        height={H}
+        rx={8}
+        className={result ? "lf-box lf-result" : "lf-box"}
+      />
+      {lines.map((t, i) => (
+        <text
+          key={t}
+          x={x + W / 2}
+          y={y + H / 2 + (i - (lines.length - 1) / 2) * 17}
+          className="lf-text"
+        >
+          {t}
+        </text>
+      ))}
+    </g>
+  );
+  return (
+    <figure className="pf pf-medium lf">
+      <svg
+        viewBox="-2 -2 444 144"
+        role="img"
+        aria-label="Audio file, then K-filtering, then thresholding, then summation, giving loudness in LUFS"
+      >
+        <defs>
+          <marker
+            id="lf-head"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M0 0L10 5L0 10z" className="lf-head" />
+          </marker>
+        </defs>
+        <line x1={60} y1={48} x2={60} y2={89} className="lf-arrow" markerEnd="url(#lf-head)" />
+        <line x1={120} y1={114} x2={159} y2={26} className="lf-arrow" markerEnd="url(#lf-head)" />
+        <line x1={220} y1={48} x2={220} y2={89} className="lf-arrow" markerEnd="url(#lf-head)" />
+        <line x1={280} y1={114} x2={319} y2={114} className="lf-arrow" markerEnd="url(#lf-head)" />
+        {box(0, 0, ["Audio file"])}
+        {box(0, 90, ["K-filtering"])}
+        {box(160, 0, ["Thresholding"])}
+        {box(160, 90, ["Summation"])}
+        {box(320, 90, ["Loudness", "(LUFS)"], true)}
+      </svg>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+};

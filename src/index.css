@@ -660,3 +660,39 @@ a.row-title:hover {
     gap: 8px;
   }
 }
+
+/* Loudness pipeline diagram (LoudnessFlow). */
+.lf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lf-box {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.lf-result {
+  fill: var(--accent);
+}
+.lf-text {
+  fill: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.lf-result + .lf-text,
+.lf-result ~ .lf-text {
+  fill: var(--bg);
+  font-weight: 600;
+}
+.lf-arrow {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.lf-head {
+  fill: var(--accent);
+}

@@ -1,4 +1,4 @@
-import { Figure, Flow, StepsFigure } from "../PostBlocks";
+import { Figure, LoudnessFlow, StepsFigure } from "../PostBlocks";
 
 const img = (name: string) => `/assets/img/wehab/${name}`;
 
@@ -153,15 +153,7 @@ const Wehab = () => {
         and calculated the integrated loudness of each resulting audio file.
       </p>
 
-      <Flow
-        steps={[
-          { name: "Audio file" },
-          { name: "K-filtering" },
-          { name: "Thresholding" },
-          { name: "Summation" },
-          { name: "Loudness", note: "LUFS" },
-        ]}
-      />
+      <LoudnessFlow />
 
       <StepsFigure
         columns={["Right nostril", "Left nostril"]}

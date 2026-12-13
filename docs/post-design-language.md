@@ -47,5 +47,8 @@ figure's column heads and stage names) and flowchart steps.
   column heads and a stage name above each row.
 - **`Flow`**: a process as plain text steps joined by rust arrows; the last
   step (the result) is semibold. Wraps on narrow screens.
+- **`LoudnessFlow`**: the wehab pipeline drawn as inline SVG in the original
+  poster's two-row zigzag (rust-outlined boxes, filled result). Copy its
+  pattern when a post's diagram has a real layout to preserve.
 - A poster, paper or deck is an ordinary link at the end ("CURIS symposium
   poster ↗"), not a full-width image.
