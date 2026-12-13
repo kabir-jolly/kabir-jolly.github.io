@@ -1,8 +1,10 @@
-import PostImageGrid from "../PostImageGrid";
+import { Figure } from "../PostBlocks";
+
+const img = (name: string) => `/assets/img/aqi/v2/${name}`;
 
 const StanfordMedicalCenter = () => {
   return (
-    <article>
+    <article className="post-sections">
       <p>
         My most involved long-term project (worked on it for 2+ years) was deep
         learning research I did at the Stanford Medical Center. This was a group
@@ -15,11 +17,12 @@ const StanfordMedicalCenter = () => {
         hospital admission in the state from 2015–2019.
       </p>
 
-      <PostImageGrid
+      <Figure
         images={[
-          { src: "/assets/img/aqi/aqi1.png", alt: "Scatter plot of 90th-percentile PM2.5 against median household income, 2014–2018" },
-          { src: "/assets/img/aqi/aqi2.png", alt: "Density plot of the lag in days between PM2.5 spikes and excess ED visits for asthma, COPD, influenza, pneumonia and other respiratory conditions" },
+          { src: img("pm25-income.png"), alt: "Scatter plot of 90th-percentile PM2.5 against median household income, 2014–2018" },
+          { src: img("lag-density.png"), alt: "Density plot of the lag in days between PM2.5 spikes and excess ED visits for asthma, COPD, influenza, pneumonia and other respiratory conditions" },
         ]}
+        caption="Left: 90th-percentile PM2.5 against median household income, 2014–2018. Right: the lag in days between PM2.5 spikes and excess ED visits, by condition."
       />
 
       <p>The project can be split into three main stages.</p>
@@ -40,11 +43,13 @@ const StanfordMedicalCenter = () => {
         hierarchical attention networks (HANs).
       </p>
 
-      <PostImageGrid
-        images={[
-          { src: "/assets/img/aqi/aqi4.png", alt: "Baseline model diagram: input, embedding, average, flatten, dense, binary output" },
-          { src: "/assets/img/aqi/aqi3.png", alt: "Longitudinal model diagram: input, embedding, average, LSTM, binary output" },
-        ]}
+      <Figure
+        images={[{ src: img("baseline-model.png"), alt: "Baseline model diagram: input, embedding, average, flatten, dense, binary output" }]}
+        caption="Baseline model."
+      />
+      <Figure
+        images={[{ src: img("longitudinal-model.png"), alt: "Longitudinal model diagram: input, embedding, average, LSTM, binary output" }]}
+        caption="Longitudinal model, with an LSTM over time steps."
       />
 
       <p>

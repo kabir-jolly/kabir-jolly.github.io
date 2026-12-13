@@ -489,7 +489,7 @@ a.row-title:hover {
   display: grid;
   gap: 12px;
   grid-template-columns: var(--cols);
-  align-items: start;
+  align-items: end;
 }
 .pf-cell-label {
   margin-top: 6px;
@@ -699,4 +699,147 @@ a.row-title:hover {
 
 .post-content .pf.lf {
   margin: 32px 0 44px;
+}
+
+/* Shared diagram parts (Diagrams.tsx). */
+.lf-group {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+.lf-bar {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+.lf-label,
+.lf-var {
+  fill: var(--muted);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.lf-var {
+  fill: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+}
+.lf-sub {
+  font-size: 11px;
+}
+.lf-text-strong {
+  font-weight: 600;
+}
+.lf-result ~ .lf-text-strong {
+  fill: var(--bg);
+}
+.lf-scroll {
+  overflow-x: auto;
+}
+.post-content .pf.lf-wide {
+  margin: 28px 0 36px;
+}
+
+/* Numbered steps. */
+.post-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.post-steps > li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.post-steps-n {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* Tables. */
+.post-table-scroll {
+  overflow-x: auto;
+}
+.post-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.post-table th {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+.post-table td {
+  padding: 7px 12px 7px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.post-table .r {
+  text-align: right;
+}
+.post-table code {
+  font-size: 13.5px;
+}
+
+@media (max-width: 600px) {
+  .post-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lf-wide svg {
+    min-width: 560px;
+  }
+}
+
+.post-table-fit .post-table {
+  width: auto;
+  min-width: 60%;
+}
+.post-table-fit .post-table th,
+.post-table-fit .post-table td {
+  padding-right: 28px;
+}
+
+.lf-text-sm {
+  font-size: 13.5px;
+}
+
+.post-content ol.post-steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.post-content .post-steps > li + li {
+  margin-top: 0;
 }

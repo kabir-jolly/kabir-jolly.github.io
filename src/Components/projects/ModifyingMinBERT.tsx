@@ -1,9 +1,9 @@
-import PostFigure from "../PostFigure";
-import PostImageGrid from "../PostImageGrid";
+import { Figure } from "../PostBlocks";
+import { MultitaskHeads, TrainingPipeline } from "../Diagrams";
 
 const ModifyingMinBERT = () => {
   return (
-    <article>
+    <article className="post-sections">
       <p>
         <a
           href="https://web.stanford.edu/class/cs224n/"
@@ -36,19 +36,15 @@ const ModifyingMinBERT = () => {
       <h2>Background</h2>
       <p>
         BERT, or Bidirectional Encoder Representations from Transformers, is a
-        language model built on the transformer architecture.
+        language model built on the transformer architecture. It is especially
+        powerful when it comes to sequential textual data, and its training
+        pipeline consists of pre-training on a large body of text and then
+        fine-tuning it for a particular NLP task.
       </p>
-      <ul>
-        <li>Especially powerful when it comes to sequential textual data</li>
-        <li>
-          Training pipeline consists of pre-training on a large body of text and
-          then fine-tuning it for a particular NLP task
-        </li>
-      </ul>
 
-      <PostFigure
-        src="/assets/img/224n/224n1.png"
-        alt="Overview diagram of BERT pre-training and fine-tuning (Devlin et al.)"
+      <Figure
+        images={[{ src: "/assets/img/224n/v2/bert-overview.png", alt: "Overview diagram of BERT pre-training and fine-tuning" }]}
+        caption="Overview of BERT pre-training and fine-tuning. Figure from Devlin et al."
       />
 
       <p>
@@ -133,10 +129,7 @@ const ModifyingMinBERT = () => {
         <li>CS + GS and no dropout (best model during Phase 1)</li>
       </ol>
 
-      <PostFigure
-        src="/assets/img/224n/224n2.png"
-        alt="Phase 1 architecture: one BERT encoder feeding separate heads for SST, paraphrase, and STS (cosine similarity scaled by 5)"
-      />
+      <MultitaskHeads caption="One BERT encoder with a separate head for each task." />
 
       <h3>
         Phase 2: Training Pipeline Modifications
@@ -155,12 +148,13 @@ const ModifyingMinBERT = () => {
         </li>
       </ul>
 
-      <PostImageGrid
-        stacked
+      <TrainingPipeline />
+
+      <Figure
         images={[
-          { src: "/assets/img/224n/224n3.png", alt: "Phase 2 training: three single-task BERTs for one epoch, averaged into one model, then multitask training with gradient surgery, unfrozen for three epochs and frozen for one" },
-          { src: "/assets/img/224n/224n4.png", alt: "Bar chart of dev scores on SST, paraphrase, STS and overall for the baseline and each cosine similarity plus gradient surgery variant" },
+          { src: "/assets/img/224n/v2/dev-scores.png", alt: "Bar chart of dev scores on SST, paraphrase, STS and overall for the baseline and each cosine similarity plus gradient surgery variant" },
         ]}
+        caption="Model performance across datasets: dev scores for the baseline and each variant. “Modified” uses the Phase 2 training scheme."
       />
 
       {/* Analysis */}

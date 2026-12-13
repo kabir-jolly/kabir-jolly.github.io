@@ -1,8 +1,10 @@
-import PostImageGrid from "../PostImageGrid";
+import { Figure, Steps } from "../PostBlocks";
+
+const img = (name: string) => `/assets/img/scrapps/${name}`;
 
 const ScrAPPS = () => {
   return (
-    <article>
+    <article className="post-sections">
       <p>
         I spent a large part of my high school working on a venture called
         ScrAPPS with my friend and co-founder Michael Gerhard, which was a
@@ -32,12 +34,12 @@ const ScrAPPS = () => {
         lettuce ends up, we decided to start building out the platform.
       </p>
 
-      <PostImageGrid
-        columns={3}
+      <Figure
+        kind="photo"
         images={[
-          { src: "/assets/img/scrapps/scrapps1.jpeg", alt: "Whiteboard sketch of the ScrAPPS sign-up screens" },
-          { src: "/assets/img/scrapps/scrapps2.jpeg", alt: "Whiteboard sketch of the flow for requesting a haul" },
-          { src: "/assets/img/scrapps/scrapps3.jpeg", alt: "Whiteboard sketch of the hauler's pickup and drop-off screens" },
+          { src: img("scrapps1.jpeg"), alt: "Whiteboard sketch of the ScrAPPS sign-up screens" },
+          { src: img("scrapps2.jpeg"), alt: "Whiteboard sketch of the flow for requesting a haul" },
+          { src: img("scrapps3.jpeg"), alt: "Whiteboard sketch of the hauler's pickup and drop-off screens" },
         ]}
         caption="Our high-fidelity Starbucks-cake-pop-fueled app wireframes."
       />
@@ -49,12 +51,20 @@ const ScrAPPS = () => {
         a ton of sense on paper.
       </p>
 
-      <PostImageGrid
-        stacked
-        images={[
-          { src: "/assets/img/scrapps/scrapps4.png", alt: "Four ScrAPPS app screens: welcome, account sign-up, upcoming hauls, and adding a haul" },
-          { src: "/assets/img/scrapps/scrapps5.png", alt: "How ScrAPPS works: a food waste producer requests a haul, a truck driver transports it, and a compost facility confirms and composts it" },
+      <Steps
+        steps={[
+          "A food waste producer requests a haul on the ScrAPPS iOS app.",
+          "A truck driver accepts the haul and transports the food waste to a compost facility.",
+          "The compost facility confirms the haul has arrived and composts the food waste.",
         ]}
+      />
+
+      <Figure
+        kind="photo"
+        images={[
+          { src: img("scrapps4.png"), alt: "Four ScrAPPS app screens: welcome, account sign-up, upcoming hauls, and adding a haul" },
+        ]}
+        caption="The app: welcome, sign-up, upcoming hauls, and adding a haul."
       />
 
       <p>
@@ -75,10 +85,11 @@ const ScrAPPS = () => {
         end.
       </p>
 
-      <PostImageGrid
+      <Figure
+        kind="photo"
         images={[
-          { src: "/assets/img/scrapps/scrapps6.jpeg", alt: "Two people standing beside a large compost pile on the first haul" },
-          { src: "/assets/img/scrapps/scrapps7.jpeg", alt: "A pile of food scraps on compost from the first haul" },
+          { src: img("scrapps6.jpeg"), alt: "Two people standing beside a large compost pile on the first haul" },
+          { src: img("scrapps7.jpeg"), alt: "A pile of food scraps on compost from the first haul" },
         ]}
         caption="Pictures from our very first haul. Why did I wear a white shirt for a composting job?"
       />

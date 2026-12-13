@@ -1,9 +1,10 @@
-import PostFigure from "../PostFigure";
-import PostImageGrid from "../PostImageGrid";
+import { Figure, Table } from "../PostBlocks";
+
+const img = (name: string) => `/assets/img/231n/${name}`;
 
 const DepthAwarePixel2Mesh = () => {
   return (
-    <article>
+    <article className="post-sections">
       <p>
         <a
           href="http://cs231n.stanford.edu/"
@@ -44,9 +45,14 @@ const DepthAwarePixel2Mesh = () => {
         segmentation.
       </p>
 
-      <PostFigure
-        src="/assets/img/231n/231n1.png"
-        alt="Overview diagram of Mesh R-CNN: a voxel branch cubifies a chair image into a coarse mesh, which a three-stage mesh refinement branch turns into the final mesh"
+      <Figure
+        images={[
+          {
+            src: img("v2/mesh-rcnn.png"),
+            alt: "Overview diagram of Mesh R-CNN: a voxel branch cubifies a chair image into a coarse mesh, which a three-stage mesh refinement branch turns into the final mesh",
+          },
+        ]}
+        caption="Overview of Mesh R-CNN. Figure from Gkioxari, Malik, and Johnson."
       />
 
       <p>
@@ -67,12 +73,18 @@ const DepthAwarePixel2Mesh = () => {
         seemed to make little difference for Mesh R-CNN.
       </p>
 
-      <PostImageGrid
-        stacked
+      <Figure
         images={[
-          { src: "/assets/img/231n/231n2.png", alt: "Airplane reconstructions from three existing methods: volume as output, point cloud as output, and Pixel2Mesh" },
-          { src: "/assets/img/231n/231n3.png", alt: "MiDaS depth maps predicted from single-view photos" },
+          { src: img("v2/methods-choy.png"), alt: "Airplane reconstructed as a voxel volume", label: "Volume as output (Choy et al.)" },
+          { src: img("v2/methods-fan.png"), alt: "Airplane reconstructed as a point cloud", label: "Point cloud as output (Fan et al.)" },
+          { src: img("v2/methods-wang.png"), alt: "Airplane reconstructed as a smooth mesh by Pixel2Mesh", label: "Pixel2Mesh (Wang et al.)" },
         ]}
+        caption="Three existing ways to reconstruct a 3D object from one image."
+      />
+
+      <Figure
+        images={[{ src: img("v2/midas.png"), alt: "MiDaS depth maps predicted from single-view photos" }]}
+        caption="MiDaS depth predictions on single-view photos. Figure from Ranftl et al."
       />
 
       {/* Methodology and Results */}
@@ -88,9 +100,22 @@ const DepthAwarePixel2Mesh = () => {
         for the first three channels and only train the fourth from scratch.
       </p>
 
-      <PostFigure
-        src="/assets/img/231n/231n5.png"
-        alt="Architecture table: an image input passes through ResNet-50 stages, bilinear interpolation, the voxel branch, cubify, and three mesh refinement stages"
+      <Table
+        head={["Index", "Inputs", "Operation", "Output shape"]}
+        rows={[
+          ["(1)", "Input", "Image", "137 × 137 × 3"],
+          ["(2)", "(1)", <>ResNet-50 <code>conv2_3</code></>, "35 × 35 × 256"],
+          ["(3)", "(2)", <>ResNet-50 <code>conv3_4</code></>, "18 × 18 × 512"],
+          ["(4)", "(3)", <>ResNet-50 <code>conv4_6</code></>, "9 × 9 × 1024"],
+          ["(5)", "(4)", <>ResNet-50 <code>conv5_3</code></>, "5 × 5 × 2048"],
+          ["(6)", "(5)", "Bilinear interpolation", "24 × 24 × 2048"],
+          ["(7)", "(6)", "Voxel branch", "48 × 48 × 48"],
+          ["(8)", "(7)", <code>cubify</code>, "|V| × 3, |F| × 3"],
+          ["(9)", "(2), (3), (4), (5), (8)", "Refinement stage 1", "|V| × 3, |F| × 3"],
+          ["(10)", "(2), (3), (4), (5), (9)", "Refinement stage 2", "|V| × 3, |F| × 3"],
+          ["(11)", "(2), (3), (4), (5), (10)", "Refinement stage 3", "|V| × 3, |F| × 3"],
+        ]}
+        caption="The RGB-D Mesh R-CNN architecture."
       />
 
       <p>
@@ -99,9 +124,15 @@ const DepthAwarePixel2Mesh = () => {
         intermediate mesh predictions from the model.
       </p>
 
-      <PostFigure
-        src="/assets/img/231n/231n6.png"
-        alt="Loss equations for Chamfer distance and normal distance between point clouds P and Q"
+      <Figure
+        size="medium"
+        images={[{ src: img("v2/loss-chamfer.png"), alt: "Chamfer distance loss between point clouds P and Q" }]}
+        caption="Chamfer distance."
+      />
+      <Figure
+        size="medium"
+        images={[{ src: img("v2/loss-normal.png"), alt: "Normal distance loss between point clouds P and Q" }]}
+        caption="Normal distance between point clouds."
       />
 
       <h3>
@@ -127,9 +158,13 @@ const DepthAwarePixel2Mesh = () => {
         hope to investigate solving these problems together in future work.
       </p>
 
-      <PostFigure
-        src="/assets/img/231n/231n4.png"
-        alt="Side by side: a MiDaS depth estimation of an object and the resulting noisy mesh reconstruction"
+      <Figure
+        size="medium"
+        kind="photo"
+        images={[
+          { src: img("v2/depth-estimation.png"), alt: "MiDaS depth estimation of an airplane", label: "Depth estimation" },
+          { src: img("v2/mesh-reconstruction.png"), alt: "The resulting noisy mesh reconstruction", label: "Mesh reconstruction" },
+        ]}
       />
 
       {/* Dataset and Features */}
@@ -140,9 +175,10 @@ const DepthAwarePixel2Mesh = () => {
         3D meshes, which R2N2 provides rendered images of.
       </p>
 
-      <PostFigure
-        src="/assets/img/231n/231n7.png"
-        alt="Grid of ShapeNet renderings: chairs, laptops, benches and airplanes"
+      <Figure
+        size="small"
+        images={[{ src: img("v2/shapenet.png"), alt: "Grid of ShapeNet renderings: chairs, laptops, benches and airplanes" }]}
+        caption="ShapeNet renderings."
       />
 
       <p>
@@ -157,9 +193,15 @@ const DepthAwarePixel2Mesh = () => {
         to make little difference for Mesh R-CNN.
       </p>
 
-      <PostFigure
-        src="/assets/img/231n/231n8.png"
-        alt="Results table of Chamfer distance with RGB and RGB-D input: Pixel2Mesh improves from 4.915 to 3.707; Mesh R-CNN goes from 4.729 to 4.791"
+      <Table
+        head={["Model", "Chamfer distance (RGB)", "Chamfer distance (RGB-D)"]}
+        align={["l", "r", "r"]}
+        fit
+        rows={[
+          ["Pixel2Mesh", "4.915", <b>3.707</b>],
+          ["Mesh R-CNN", <b>4.729</b>, "4.791"],
+        ]}
+        caption="Lower is better."
       />
 
       <p>

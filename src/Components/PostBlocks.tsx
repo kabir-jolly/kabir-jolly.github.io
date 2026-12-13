@@ -224,3 +224,63 @@ export const LoudnessFlow = ({ caption }: { caption?: ReactNode }) => {
     </figure>
   );
 };
+
+/** A numbered sequence of steps, side by side (stacked on phones). */
+export const Steps = ({ steps, caption }: { steps: ReactNode[]; caption?: ReactNode }) => (
+  <figure className="pf post-steps-figure">
+    <ol className="post-steps">
+      {steps.map((s, i) => (
+        <li key={i}>
+          <span className="post-steps-n">{i + 1}</span>
+          <span>{s}</span>
+        </li>
+      ))}
+    </ol>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+);
+
+/** A small data table in the site's type. Mark a cell bold with <b>. */
+export const Table = ({
+  head,
+  rows,
+  caption,
+  align,
+  fit,
+}: {
+  /** Shrink to its content instead of filling the column. */
+  fit?: boolean;
+  head: ReactNode[];
+  rows: ReactNode[][];
+  caption?: ReactNode;
+  /** One per column: "l" (default) or "r". */
+  align?: ("l" | "r")[];
+}) => (
+  <figure className={`pf post-table-figure${fit ? " post-table-fit" : ""}`}>
+    <div className="post-table-scroll">
+      <table className="post-table">
+        <thead>
+          <tr>
+            {head.map((h, i) => (
+              <th key={i} className={align?.[i] === "r" ? "r" : undefined}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((c, j) => (
+                <td key={j} className={align?.[j] === "r" ? "r" : undefined}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+);

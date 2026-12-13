@@ -50,5 +50,11 @@ figure's column heads and stage names) and flowchart steps.
 - **`LoudnessFlow`**: the wehab pipeline drawn as inline SVG in the original
   poster's two-row zigzag (rust-outlined boxes, filled result). Copy its
   pattern when a post's diagram has a real layout to preserve.
+- **`Steps`**: a short numbered sequence (2–4 steps) as tinted cards side by
+  side; stacks on phones. Use it for a "how it works" slide.
+- **`Table`**: real tables (architectures, results) as text, never a
+  screenshot. `align` per column, `fit` for small tables; bold the best value.
+- **`Diagrams.tsx`**: per-post SVG diagrams in the same rust box style
+  (`MultitaskHeads`, `TrainingPipeline`). Wide ones scroll sideways on phones.
 - A poster, paper or deck is an ordinary link at the end ("CURIS symposium
   poster ↗"), not a full-width image.
