@@ -411,3 +411,261 @@ a.row-title:hover {
     transition: transform 90ms linear;
   }
 }
+
+
+/* ------------------------------------------------------------------
+   Post design language (see docs/post-design-language.md)
+   One accent (rust, = --link) marks links and labels; one complement
+   (teal) marks a result that held up. Everything else is warm neutral.
+   ------------------------------------------------------------------ */
+:root {
+  --accent: var(--link);
+  --accent-soft: #f6ebe8;
+  --cool: #2f6660;
+  --cool-soft: #e7f0ee;
+  --surface: #f6f4f0;
+  --paper: #f6f4f0;
+}
+:root[data-theme="dark"] {
+  --accent-soft: #2a1c19;
+  --cool: #8cc0b6;
+  --cool-soft: #16221f;
+  --surface: #1c1b1a;
+  --paper: #e6e1d9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --accent-soft: #2a1c19;
+    --cool: #8cc0b6;
+    --cool-soft: #16221f;
+    --surface: #1c1b1a;
+    --paper: #e6e1d9;
+  }
+}
+
+.label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Numbered sections: a small rust number above each h2. */
+.post-sections {
+  counter-reset: section fig;
+}
+.post-sections > h2 {
+  counter-increment: section;
+  margin-top: 56px;
+}
+.post-sections > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* Figures: diagrams sit on a paper plate (white backgrounds melt into
+   it, so slides stop glaring in dark mode); photos sit bare. */
+.pf {
+  margin: 36px auto;
+}
+.pf-medium {
+  max-width: 520px;
+}
+.pf-small {
+  max-width: 340px;
+}
+.pf-frame {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pf-plate .pf-frame {
+  background: var(--paper);
+  padding: 20px;
+}
+.post-content .pf img {
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+}
+.pf-plate img {
+  mix-blend-mode: multiply;
+}
+.post-content .pf-photo img {
+  border-radius: 8px;
+}
+.pf-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  align-items: end;
+}
+.pf-cell-label {
+  margin-top: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+.pf-plate .pf-cell-label {
+  color: #6f6a64;
+}
+.post-content .pf figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--muted);
+}
+.pf-numbered {
+  counter-increment: fig;
+}
+.pf-numbered figcaption::before {
+  content: "Fig. " counter(fig);
+  margin-right: 8px;
+  color: var(--accent);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* At a glance: the facts of a project in one quiet strip. */
+.post-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 36px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.post-facts dt {
+  color: var(--muted);
+}
+.post-facts dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Callouts: a tinted fill and a label, never a side stripe. */
+.post-callout {
+  margin: 0 0 28px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.post-callout .label {
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.post-callout p {
+  margin: 0;
+}
+.post-callout-cool {
+  background: var(--cool-soft);
+}
+.post-callout-cool .label {
+  color: var(--cool);
+}
+.post-callout-neutral {
+  background: var(--surface);
+}
+.post-callout-neutral .label {
+  color: var(--muted);
+}
+
+/* Side-by-side comparison of two approaches. */
+.post-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+.post-compare .post-callout {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.post-compare h4 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Lists in posts: a short rust dash instead of a grey dot. */
+.post-sections ul {
+  list-style: none;
+  padding-left: 0;
+}
+.post-sections ul > li {
+  position: relative;
+  padding-left: 22px;
+}
+.post-sections ul > li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.85em;
+  width: 10px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+/* An attachment (poster, paper, slides) as a small linked card. */
+.post-attachment {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.post-attachment:hover {
+  background: var(--accent-soft);
+}
+.post-content .post-attachment img {
+  width: 112px;
+  height: 75px;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+}
+.post-attachment-title {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.post-attachment-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .pf-grid {
+    gap: 8px;
+  }
+  .post-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-plate .pf-frame {
+    padding: 12px;
+  }
+}
+
+.post-content .pf {
+  margin: 36px auto;
+}

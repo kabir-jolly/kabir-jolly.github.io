@@ -1,23 +1,23 @@
-import PostFigure from "../PostFigure";
-import PostImageGrid from "../PostImageGrid";
+import { Attachment, Callout, Compare, Facts, Figure } from "../PostBlocks";
+
+const img = (name: string) => `/assets/img/wehab/${name}`;
 
 const Wehab = () => {
   return (
-    <article>
+    <article className="post-sections">
+      <Facts
+        items={[
+          ["Role", "CURIS research fellow"],
+          ["Lab", <a href="https://wehab.stanford.edu/">Stanford Wehab Lab</a>],
+          ["When", "Summer 2021"],
+          ["Built", "PPG retainer, mic rig"],
+        ]}
+      />
+
       <p>
         I spent the summer after my freshman year working at the Stanford
-        Psychophysiology Lab (
-        <a
-          href="https://wehab.stanford.edu/"
-        >
-          Wehab Lab
-        </a>
-        ). This was a part of the{" "}
-        <a
-          href="https://curis.stanford.edu/"
-        >
-          CURIS
-        </a>{" "}
+        Psychophysiology Lab (<a href="https://wehab.stanford.edu/">Wehab Lab</a>)
+        as part of the <a href="https://curis.stanford.edu/">CURIS</a>{" "}
         (undergraduate research in computer science) fellowship.
       </p>
 
@@ -34,30 +34,36 @@ const Wehab = () => {
         single nostril for hours on end.
       </p>
 
+      <Callout label="In short">
+        <p>
+          Sensing blood flow from the roof of the mouth was inconclusive, but a
+          microphone on a chin strap tracked which nostril was dominant, and its
+          readings lined up with the clinical gold standard.
+        </p>
+      </Callout>
 
-      {/* Background */}
       <h2>Background</h2>
       <p>
         The nasal cycle refers to spontaneous congestion and decongestion of
-        opposite sides of the nose.
+        opposite sides of the nose. It is common in mammals and present in
+        ~80% of the human population. It is periodic: shifts in the cycle are
+        individual dependent but range from 0.5–2.5 hours on average.
       </p>
-      <ul>
-        <li>Common in mammals, present in ~80% of the human population</li>
-        <li>
-          Periodic in nature, shifts in the cycle are individual dependent but
-          range from 0.5-2.5 hours on average
-        </li>
-      </ul>
-
       <p>
         Congestion is controlled by tissue-covered flaps in the nose known as
         turbinates, and turbinate enlargement results in restricted nostril
         airflow.
       </p>
 
-      <PostFigure
-        src="/assets/img/wehab/wehab1.png"
-        alt="Chart of the classical nasal cycle: airflow through each nostril alternating over eight hours (Flanagan and Eccles, 1997)"
+      <Figure
+        size="medium"
+        images={[
+          {
+            src: img("v2/nasal-cycle-chart.png"),
+            alt: "Chart of airflow through each nostril alternating over eight hours",
+          },
+        ]}
+        caption="The classical nasal cycle: airflow through each nostril alternates over several hours. Flanagan and Eccles, 1997."
       />
 
       <p>
@@ -67,189 +73,175 @@ const Wehab = () => {
         detection methods.
       </p>
 
-      {/* Proposed Solution */}
       <h2>Proposed Solution</h2>
       <p>
         Current methods are invasive, expensive, or constrained by the necessity
         to operate in a lab/clinical setting.
       </p>
 
-      <PostFigure
-        src="/assets/img/wehab/wehab2.png"
-        alt="Current nasal cycle detection methods: nasal endoscopy, rhinomanometry and rhinoflowmetry, and peak nasal expiratory flow"
+      <Figure
+        images={[
+          {
+            src: img("wehab2.png"),
+            alt: "Current nasal cycle detection methods: nasal endoscopy, rhinomanometry and rhinoflowmetry, and peak nasal expiratory flow",
+          },
+        ]}
+        caption="How the nasal cycle is measured today: nasal endoscopy, rhinomanometry, and peak nasal expiratory flow."
       />
 
       <p>
         We aim to create a self-contained retainer that uses
         photoplethysmography (PPG) sensors to analyze blood flow in the greater
-        palatine arteries, which supply blood to the inferior turbinates.
+        palatine arteries, which supply blood to the inferior turbinates. We
+        also want to verify the existence of the nasal cycle with audio-based
+        methods and determine alignment between our two approaches.
       </p>
-
       <p>
-        Furthermore, we want to verify the existence of the nasal cycle with
-        audio-based methods and determine alignment between our two approaches.
+        Our goal is prototypes that are portable enough for long-term data
+        collection, cost effective, and comfortable and non-invasive.
       </p>
 
-      <p>Our goals are to create prototypes that are:</p>
-      <ul>
-        <li>Portable/practical for long-term data collection</li>
-        <li>Cost effective</li>
-        <li>Comfortable and non-invasive</li>
-      </ul>
-
-      <PostFigure
-        src="/assets/img/wehab/wehab3.png"
-        alt="Diagram of the roof of the mouth showing sensor placement on the palatine arteries"
-        size="half"
+      <Figure
+        size="small"
+        images={[
+          {
+            src: img("v2/sensor-placement.png"),
+            alt: "Diagram of the roof of the mouth with the two sensor positions circled over the palatine arteries",
+          },
+        ]}
+        caption="Sensor placement on the palatine arteries."
       />
 
-      {/* Methodology and Results */}
       <h2>Methodology and Results</h2>
 
-      <h3>
-        Phase 1: Turbinate Enlargement Detection with PPG Sensors
-      </h3>
-      <ul>
-        <li>Placed two PPG sensors on the prototype base</li>
-        <li>Tested with dental wax and retainer designs</li>
-        <li>
-          Aligned sensors slightly in front of the first molar on either side
-        </li>
-        <li>
-          Lateral positioning matched branching of the greater palatine artery
-        </li>
-        <li>Fastened sensors using waterproof tape for safety purposes</li>
-        <li>Connected sensors to an Arduino-compatible microcontroller</li>
-      </ul>
+      <h3>Phase 1: Turbinate enlargement detection with PPG sensors</h3>
+      <p>
+        I placed two PPG sensors on the prototype base and tested them with
+        dental wax and retainer designs. The sensors sit slightly in front of
+        the first molar on either side, so their lateral positioning matches
+        the branching of the greater palatine artery. They are fastened with
+        waterproof tape for safety and connected to an Arduino-compatible
+        microcontroller.
+      </p>
 
-      <PostImageGrid
-        stacked
+      <Figure
+        kind="photo"
         images={[
-          { src: "/assets/img/wehab/wehab4.png", alt: "Wax prototype and retainer prototype, each with two PPG sensors" },
-          { src: "/assets/img/wehab/wehab5.png", alt: "PPG readings: a greater amplitude from the right sensor, then from the left sensor, each labeled with a guess at the dominant nostril" },
+          { src: img("v2/wax-prototype.png"), alt: "Red dental wax mold with two PPG sensors", label: "Wax prototype" },
+          { src: img("v2/retainer-prototype.png"), alt: "Clear retainer with two PPG sensors", label: "Retainer prototype" },
         ]}
+        caption="The two prototypes, each with a PPG sensor over either palatine artery."
       />
 
-      <h3>
-        Phase 2: Nostril Dominance Detection with Microphone
-      </h3>
-      <PostFigure
-        src="/assets/img/wehab/wehab6.png"
-        alt="Side and front view of the microphone apparatus worn on a sleep apnea chin strap"
-      />
-
-      <ul>
-        <li>
-          Attached an omnidirectional lapel microphone to a sleep apnea chin
-          strap
-        </li>
-        <li>
-          Maintained a consistent angle towards and distance from each nostril
-        </li>
-        <li>Covered one nostril using a finger</li>
-        <li>
-          Performed five inhalation-exhalation sets timed at three seconds each
-        </li>
-        <li>
-          Recorded audio data with the microphone, processed data, and
-          calculated integrated loudness for each resulting audio file
-        </li>
-      </ul>
-
-      <PostImageGrid
-        stacked
+      <Figure
         images={[
-          { src: "/assets/img/wehab/wehab7.png", alt: "Right and left nostril microphone readings, shown as original data, after high-pass filtering, and after inhalation removal" },
-          { src: "/assets/img/wehab/wehab8.png", alt: "Audio pipeline: audio file, K-filtering, thresholding, summation, loudness in LUFS" },
+          {
+            src: img("wehab5.png"),
+            alt: "PPG readings: a greater amplitude from the right sensor, then from the left sensor",
+          },
         ]}
+        caption="PPG readings from two trials. The sensor with the larger amplitude was our guess at the dominant nostril."
       />
 
-      {/* Discussion */}
+      <h3>Phase 2: Nostril dominance detection with a microphone</h3>
+      <p>
+        I attached an omnidirectional lapel microphone to a sleep apnea chin
+        strap, which kept a consistent angle towards and distance from each
+        nostril. Covering one nostril with a finger, I performed five
+        inhalation-exhalation sets timed at three seconds each, recorded them,
+        and calculated the integrated loudness of each resulting audio file.
+      </p>
+
+      <Figure
+        kind="photo"
+        size="medium"
+        images={[
+          { src: img("v2/mic-side.png"), alt: "Side view of the chin strap with a lapel microphone under the nose" },
+          { src: img("v2/mic-front.png"), alt: "Front view of the chin strap and microphone" },
+        ]}
+        caption="The microphone rig, worn on a sleep apnea chin strap."
+      />
+
+      <Figure
+        size="medium"
+        images={[
+          {
+            src: img("wehab8.png"),
+            alt: "Audio pipeline: audio file, K-filtering, thresholding, summation, loudness in LUFS",
+          },
+        ]}
+        caption="From audio file to loudness: K-filtering, thresholding, then summation into LUFS."
+      />
+
+      <Figure
+        size="medium"
+        images={[
+          {
+            src: img("wehab7.png"),
+            alt: "Right and left nostril microphone readings, shown as original data, after high-pass filtering, and after inhalation removal",
+          },
+        ]}
+        caption="Right and left nostril readings at each step: original, after high-pass filtering, and after removing inhalations."
+      />
+
       <h2>Discussion</h2>
       <p>
         We conducted experimentation by blocking a nostril or lying sideways,
-        thus forcing one nostril to dominate breathing over the other. Trials
-        from both PPG-based prototypes were inconclusive.
+        forcing one nostril to dominate breathing over the other.
       </p>
 
-      <ul>
-        <li>
-          No replicable or statistically significant relationship between PPG
-          readings and nostril airflow
-        </li>
-        <li>
-          Lying on one side to force blood flow did not result in a shift
-          between the amplitudes in the readings
-        </li>
-        <li>
-          Readings were heavily impacted by sensor placement and pressure
-          against the artery
-        </li>
-        <li>
-          Turbinate enlargement is one of many factors contributing to the nasal
-          cycle, and the greater palatine artery is only connected to one of
-          three nasal turbinates
-        </li>
-        <li>
-          Preliminary testing and analysis with the microphone readings were
-          more promising
-        </li>
-        <li>
-          Testing apparatus resulted in replicable measurements across trials
-        </li>
-        <li>
-          There was alignment between computed loudness measurements and peak
-          nasal expiratory flow measurements (our gold standard)
-        </li>
-      </ul>
+      <Compare>
+        <Callout label="Inconclusive" tone="neutral" title="PPG retainer">
+          <p>
+            No replicable or statistically significant relationship between
+            PPG readings and nostril airflow, and lying on one side did not
+            shift the amplitudes. Readings were heavily impacted by sensor
+            placement and pressure against the artery, and the greater palatine
+            artery is only connected to one of three nasal turbinates.
+          </p>
+        </Callout>
+        <Callout label="Promising" tone="cool" title="Microphone">
+          <p>
+            The testing apparatus gave replicable measurements across trials,
+            and the computed loudness aligned with peak nasal expiratory flow
+            measurements, our gold standard.
+          </p>
+        </Callout>
+      </Compare>
 
-      {/* Future Work */}
       <h2>Future Work</h2>
       <p>
         The retainer showed a higher amplitude from the right sensor in every
-        trial. This is due to sensor placement (aligning a flat sensor to the
-        curved palate) or sensor error.
+        trial, due to sensor placement (aligning a flat sensor to the curved
+        palate) or sensor error. We developed a flexible PPG sensor for the
+        retainer to test next.
       </p>
-      <ul>
-        <li>
-          We developed a flexible PPG sensor to place on the retainer and are
-          awaiting its arrival for testing
-        </li>
-      </ul>
-
       <p>
-        For the microphone readings, the loudness values are difficult to
-        interpret as a standalone metric, and further measures can be taken to
-        clean the data. We can:
+        Loudness is difficult to interpret as a standalone metric, so the next
+        steps were:
       </p>
       <ul>
         <li>Compare the energy in each audio signal</li>
         <li>
-          Utilize a baseline frequency (e.g. a 1 kHz tone) to establish a
-          relative scale such that LUFS and dB values can be more accurately
-          compared
+          Use a baseline frequency (e.g. a 1 kHz tone) so LUFS and dB values
+          can be compared on a relative scale
         </li>
         <li>Record ambient noise in the room and filter it out</li>
-      </ul>
-
-      <p>Further exploration:</p>
-      <ul>
         <li>
-          Compare results with a rhinomanometer which is the academic convention
-          for nasal cycle detection
+          Compare results with a rhinomanometer, the academic convention for
+          nasal cycle detection
         </li>
         <li>
-          Use a temperature sensor to check cyclic nasal mucous temperature
-          differentials
+          Use temperature and pressure sensors to check for cyclic changes in
+          the nose
         </li>
-        <li>Use a pressure sensor to check for cyclic air pressure changes</li>
       </ul>
 
-      {/* Final Poster */}
-      <PostFigure
-        src="/assets/img/wehab/curis_poster.png"
-        alt="CURIS research poster: Constructing, Testing, and Evaluating PPG and Microphone Based Methods for Nasal Cycle Detection"
-        caption="Research poster presented at the end of the summer CURIS symposium."
+      <Attachment
+        href={img("curis_poster.png")}
+        thumb={img("curis_poster.png")}
+        title="Research poster presented at the CURIS symposium"
+        meta="Open full poster ↗"
       />
     </article>
   );
