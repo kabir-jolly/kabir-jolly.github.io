@@ -6,8 +6,11 @@ import type { CSSProperties, ReactNode } from "react";
 export interface FigureImage {
   src: string;
   alt: string;
-  /** Short label under this image in a grid ("Wax prototype"). */
-  label?: string;
+  /** Short label under this image ("Wax prototype"). */
+  label?: ReactNode;
+  /** Relative width in a row; use the image's aspect ratio so a row of
+      different shapes lines up at one height. Default 1. */
+  weight?: number;
 }
 
 interface FigureProps {
@@ -15,8 +18,10 @@ interface FigureProps {
   caption?: ReactNode;
   /** full = column width, medium = 520px, small = 340px. */
   size?: "full" | "medium" | "small";
-  /** plate: diagram or slide on a paper plate. photo: bare, rounded. */
+  /** plate: diagram or chart on a paper plate. photo: bare, rounded. */
   kind?: "plate" | "photo";
+  /** Let the text wrap beside the figure (wide screens only). */
+  float?: "right";
 }
 
 export const Figure = ({
@@ -24,25 +29,104 @@ export const Figure = ({
   caption,
   size = "full",
   kind = "plate",
+  float,
 }: FigureProps) => (
   <figure
-    className={`pf pf-${size} pf-${kind}${caption ? " pf-numbered" : ""}`}
+    className={`pf pf-${size} pf-${kind}${float ? ` pf-float-${float}` : ""}`}
   >
     <div className="pf-frame">
       <div
         className="pf-grid"
-        style={{ "--cols": images.length } as CSSProperties}
+        style={
+          {
+            "--cols": images
+              .map((i) => `minmax(0, ${i.weight ?? 1}fr)`)
+              .join(" "),
+          } as CSSProperties
+        }
       >
         {images.map((img) => (
           <div className="pf-cell" key={img.src}>
             <img src={img.src} alt={img.alt} loading="lazy" />
-            {img.label && (
-              <div className="pf-cell-label label">{img.label}</div>
-            )}
+            {img.label && <div className="pf-cell-label">{img.label}</div>}
           </div>
         ))}
       </div>
     </div>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+);
+
+interface StepsFigureProps {
+  /** Column heads, e.g. ["Right nostril", "Left nostril"]. */
+  columns: [string, string];
+  /** One row per stage: its name and its two images. */
+  rows: { label: string; images: [FigureImage, FigureImage] }[];
+  caption?: ReactNode;
+  size?: "full" | "medium";
+}
+
+export const StepsFigure = ({
+  columns,
+  rows,
+  caption,
+  size = "full",
+}: StepsFigureProps) => (
+  <figure className={`pf pf-${size} pf-plate`}>
+    <div className="pf-frame">
+      <div className="pf-steps">
+        {columns.map((c) => (
+          <div className="pf-col-head" key={c}>
+            {c}
+          </div>
+        ))}
+        {rows.map((row) => [
+          <div className="pf-row-label" key={row.label}>
+            {row.label}
+          </div>,
+          ...row.images.map((img) => (
+            <img key={img.src} src={img.src} alt={img.alt} loading="lazy" />
+          )),
+        ])}
+      </div>
+    </div>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+);
+
+const Arrow = () => (
+  <svg className="post-flow-arrow" viewBox="0 0 28 10" aria-hidden="true">
+    <path
+      d="M1 5h24M21 1l4 4-4 4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+interface FlowProps {
+  steps: { name: string; note?: string }[];
+  caption?: ReactNode;
+}
+
+/** A process drawn as text: boxes joined by arrows. The last box is the
+    result. */
+export const Flow = ({ steps, caption }: FlowProps) => (
+  <figure className="post-flow-figure">
+    <ul className="post-flow">
+      {steps.map((s, i) => (
+        <li className="post-flow-step" key={s.name}>
+          {i > 0 && <Arrow />}
+          <span className="post-flow-box">
+            {s.name}
+            {s.note && <small>{s.note}</small>}
+          </span>
+        </li>
+      ))}
+    </ul>
     {caption && <figcaption>{caption}</figcaption>}
   </figure>
 );
@@ -56,32 +140,6 @@ export const Facts = ({ items }: { items: [string, ReactNode][] }) => (
       </div>
     ))}
   </dl>
-);
-
-interface CalloutProps {
-  label: string;
-  /** accent: the point of the post. cool: a result that held up.
-      neutral: a result that didn't, or an aside. */
-  tone?: "accent" | "cool" | "neutral";
-  title?: string;
-  children: ReactNode;
-}
-
-export const Callout = ({
-  label,
-  tone = "accent",
-  title,
-  children,
-}: CalloutProps) => (
-  <div className={`post-callout post-callout-${tone}`}>
-    <div className="label">{label}</div>
-    {title && <h4>{title}</h4>}
-    {children}
-  </div>
-);
-
-export const Compare = ({ children }: { children: ReactNode }) => (
-  <div className="post-compare">{children}</div>
 );
 
 interface AttachmentProps {

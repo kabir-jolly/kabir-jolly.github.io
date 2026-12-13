@@ -1,4 +1,4 @@
-import { Attachment, Callout, Compare, Facts, Figure } from "../PostBlocks";
+import { Attachment, Facts, Figure, Flow, StepsFigure } from "../PostBlocks";
 
 const img = (name: string) => `/assets/img/wehab/${name}`;
 
@@ -33,14 +33,6 @@ const Wehab = () => {
         wires out of my mouth in my freshman dorm and had to breathe out of a
         single nostril for hours on end.
       </p>
-
-      <Callout label="In short">
-        <p>
-          Sensing blood flow from the roof of the mouth was inconclusive, but a
-          microphone on a chin strap tracked which nostril was dominant, and its
-          readings lined up with the clinical gold standard.
-        </p>
-      </Callout>
 
       <h2>Background</h2>
       <p>
@@ -80,13 +72,24 @@ const Wehab = () => {
       </p>
 
       <Figure
+        kind="photo"
+        images={[
+          { src: img("v2/endoscopy.png"), alt: "Four rigid nasal endoscopes", label: "Nasal endoscopy", weight: 326 },
+          { src: img("v2/rhinomanometry.png"), alt: "A person breathing into a rhinomanometry mask connected to a computer", label: "Rhinomanometry and rhinoflowmetry", weight: 500 },
+          { src: img("v2/pnef.png"), alt: "A peak nasal flow meter with a face mask", label: "Peak nasal expiratory flow", weight: 322 },
+        ]}
+        caption="How the nasal cycle is measured today. Images: Pownell et al. 1997; GM Instruments."
+      />
+
+      <Figure
+        float="right"
         images={[
           {
-            src: img("wehab2.png"),
-            alt: "Current nasal cycle detection methods: nasal endoscopy, rhinomanometry and rhinoflowmetry, and peak nasal expiratory flow",
+            src: img("v2/sensor-placement.png"),
+            alt: "Diagram of the roof of the mouth with the two sensor positions circled over the palatine arteries",
           },
         ]}
-        caption="How the nasal cycle is measured today: nasal endoscopy, rhinomanometry, and peak nasal expiratory flow."
+        caption="Sensor placement on the palatine arteries."
       />
 
       <p>
@@ -100,17 +103,6 @@ const Wehab = () => {
         Our goal is prototypes that are portable enough for long-term data
         collection, cost effective, and comfortable and non-invasive.
       </p>
-
-      <Figure
-        size="small"
-        images={[
-          {
-            src: img("v2/sensor-placement.png"),
-            alt: "Diagram of the roof of the mouth with the two sensor positions circled over the palatine arteries",
-          },
-        ]}
-        caption="Sensor placement on the palatine arteries."
-      />
 
       <h2>Methodology and Results</h2>
 
@@ -130,20 +122,36 @@ const Wehab = () => {
           { src: img("v2/wax-prototype.png"), alt: "Red dental wax mold with two PPG sensors", label: "Wax prototype" },
           { src: img("v2/retainer-prototype.png"), alt: "Clear retainer with two PPG sensors", label: "Retainer prototype" },
         ]}
-        caption="The two prototypes, each with a PPG sensor over either palatine artery."
       />
 
       <Figure
         images={[
           {
-            src: img("wehab5.png"),
-            alt: "PPG readings: a greater amplitude from the right sensor, then from the left sensor",
+            src: img("v2/ppg-right.png"),
+            alt: "PPG trace where the red (right) sensor has the larger amplitude",
+            label: "Right (red) sensor stronger: left nostril dominant?",
+          },
+          {
+            src: img("v2/ppg-left.png"),
+            alt: "PPG trace where the blue (left) sensor has the larger amplitude",
+            label: "Left (blue) sensor stronger: right nostril dominant?",
           },
         ]}
-        caption="PPG readings from two trials. The sensor with the larger amplitude was our guess at the dominant nostril."
+        caption="PPG readings from two trials. We read the sensor with the larger amplitude as a sign of which nostril was dominant."
       />
 
       <h3>Phase 2: Nostril dominance detection with a microphone</h3>
+
+      <Figure
+        kind="photo"
+        float="right"
+        images={[
+          { src: img("v2/mic-side.png"), alt: "Side view of the chin strap with a lapel microphone under the nose" },
+          { src: img("v2/mic-front.png"), alt: "Front view of the chin strap and microphone" },
+        ]}
+        caption="The microphone rig, worn on a sleep apnea chin strap."
+      />
+
       <p>
         I attached an omnidirectional lapel microphone to a sleep apnea chin
         strap, which kept a consistent angle towards and distance from each
@@ -152,62 +160,65 @@ const Wehab = () => {
         and calculated the integrated loudness of each resulting audio file.
       </p>
 
-      <Figure
-        kind="photo"
-        size="medium"
-        images={[
-          { src: img("v2/mic-side.png"), alt: "Side view of the chin strap with a lapel microphone under the nose" },
-          { src: img("v2/mic-front.png"), alt: "Front view of the chin strap and microphone" },
+      <Flow
+        steps={[
+          { name: "Audio file" },
+          { name: "K-filtering" },
+          { name: "Thresholding" },
+          { name: "Summation" },
+          { name: "Loudness", note: "LUFS" },
         ]}
-        caption="The microphone rig, worn on a sleep apnea chin strap."
+        caption="From a recording to a single loudness value."
       />
 
-      <Figure
-        size="medium"
-        images={[
+      <StepsFigure
+        columns={["Right nostril", "Left nostril"]}
+        rows={[
           {
-            src: img("wehab8.png"),
-            alt: "Audio pipeline: audio file, K-filtering, thresholding, summation, loudness in LUFS",
+            label: "Original data",
+            images: [
+              { src: img("v2/mic-right-original.png"), alt: "Right nostril recording, original" },
+              { src: img("v2/mic-left-original.png"), alt: "Left nostril recording, original" },
+            ],
+          },
+          {
+            label: "High-pass filtering",
+            images: [
+              { src: img("v2/mic-right-highpass.png"), alt: "Right nostril recording after high-pass filtering" },
+              { src: img("v2/mic-left-highpass.png"), alt: "Left nostril recording after high-pass filtering" },
+            ],
+          },
+          {
+            label: "Inhalation removal",
+            images: [
+              { src: img("v2/mic-right-noinhale.png"), alt: "Right nostril recording with inhalations removed" },
+              { src: img("v2/mic-left-noinhale.png"), alt: "Left nostril recording with inhalations removed" },
+            ],
           },
         ]}
-        caption="From audio file to loudness: K-filtering, thresholding, then summation into LUFS."
-      />
-
-      <Figure
-        size="medium"
-        images={[
-          {
-            src: img("wehab7.png"),
-            alt: "Right and left nostril microphone readings, shown as original data, after high-pass filtering, and after inhalation removal",
-          },
-        ]}
-        caption="Right and left nostril readings at each step: original, after high-pass filtering, and after removing inhalations."
+        caption="The five breaths through each nostril, cleaned up step by step before measuring loudness."
       />
 
       <h2>Discussion</h2>
       <p>
         We conducted experimentation by blocking a nostril or lying sideways,
-        forcing one nostril to dominate breathing over the other.
+        thus forcing one nostril to dominate breathing over the other. Trials
+        from both PPG-based prototypes were inconclusive. There was no
+        replicable or statistically significant relationship between PPG
+        readings and nostril airflow, and lying on one side to force blood flow
+        did not result in a shift between the amplitudes in the readings.
+        Readings were heavily impacted by sensor placement and pressure against
+        the artery. Turbinate enlargement is also one of many factors
+        contributing to the nasal cycle, and the greater palatine artery is only
+        connected to one of three nasal turbinates.
       </p>
-
-      <Compare>
-        <Callout label="Inconclusive" tone="neutral" title="PPG retainer">
-          <p>
-            No replicable or statistically significant relationship between
-            PPG readings and nostril airflow, and lying on one side did not
-            shift the amplitudes. Readings were heavily impacted by sensor
-            placement and pressure against the artery, and the greater palatine
-            artery is only connected to one of three nasal turbinates.
-          </p>
-        </Callout>
-        <Callout label="Promising" tone="cool" title="Microphone">
-          <p>
-            The testing apparatus gave replicable measurements across trials,
-            and the computed loudness aligned with peak nasal expiratory flow
-            measurements, our gold standard.
-          </p>
-        </Callout>
-      </Compare>
+      <p>
+        Preliminary testing and analysis with the microphone readings were more
+        promising. The testing apparatus resulted in replicable measurements
+        across trials, and there was alignment between computed loudness
+        measurements and peak nasal expiratory flow measurements (our gold
+        standard).
+      </p>
 
       <h2>Future Work</h2>
       <p>

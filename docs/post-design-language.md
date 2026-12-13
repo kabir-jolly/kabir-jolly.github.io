@@ -9,47 +9,48 @@ as one piece instead of a stack of poster slides. The blocks live in
 
 | Token | Light | Dark | Means |
 |---|---|---|---|
-| `--accent` (= `--link`) | `#8c2f2b` rust | `#d9897c` | links, labels, section numbers, figure numbers |
-| `--accent-soft` | `#f6ebe8` | `#2a1c19` | the fill behind the post's main point ("In short") |
-| `--cool` | `#2f6660` teal | `#8cc0b6` | a result that held up |
-| `--cool-soft` | `#e7f0ee` | `#16221f` | its fill |
-| `--surface` | `#f6f4f0` | `#1c1b1a` | quiet boxes: facts strip, asides, attachments |
-| `--paper` | `#f6f4f0` | `#e6e1d9` | the plate under diagrams and slides |
+| `--accent` (= `--link`) | `#8c2f2b` rust | `#d9897c` | links, list dashes, flowchart arrows and result |
+| `--accent-soft` | `#f6ebe8` | `#2a1c19` | flowchart step fill, attachment hover |
+| `--surface` | `#f6f4f0` | `#1c1b1a` | quiet boxes: facts strip, attachments |
+| `--paper` | `#f6f4f0` | `#e6e1d9` | the plate under diagrams and charts |
 
-One colour per meaning. Rust is the only accent; teal appears only for a
-result that worked. Everything else is warm neutral. Emphasis is a fill,
+Rust is the only accent; everything else is warm neutral. Emphasis is a fill,
 never a coloured side stripe or a thick border.
 
 ## Type
 
-Body is Source Serif 4 at 17px / 1.7. Small labels (facts, callout labels,
-"Fig. 1") are Inter 11px, semibold, uppercase, tracked: the `.label` class.
+Body is Source Serif 4 at 17px / 1.7. Image labels and flowchart steps are
+Inter, 12.5–14px. The facts strip uses the `.label` class (Inter 11px,
+uppercase, tracked).
 
-## Rhythm
+## Rhythm and restraint
 
-- Paragraphs 22px apart; sections (`h2`) 56px above, with a rust two-digit
-  number. Opt in with `<article className="post-sections">`.
-- Figures sit 36px above and below.
+- Opt in with `<article className="post-sections">`: rust-dash lists, more
+  space above `h2`, headings clear any floated figure.
+- No section numbers, no "Fig. N", no summary or result callout boxes.
 - Prefer prose. Keep a list only for things that really are a list (next
-  steps, options). Avoid one-line paragraphs between images.
+  steps). Avoid one-line paragraphs between images.
+- No text inside images: crop baked-in captions and labels, and write them as
+  real captions or image labels. Rebuild simple diagrams (flowcharts) natively.
 
 ## Blocks
 
-- **`Facts`**: one strip of 3 or 4 facts at the top (role, where, when, what
-  was built). Values short enough to fit on one or two lines.
-- **`Callout`**: `tone="accent"` for the one-sentence point of the post (at
-  most one per post), `cool` for a result that held up, `neutral` for one that
-  didn't or an aside.
-- **`Compare`**: two callouts side by side, for two approaches.
+- **`Facts`**: one strip of 3 or 4 short facts at the top (role, where, when,
+  what was built).
 - **`Figure`**: one or more images with one caption.
-  - `kind="plate"` (default) for diagrams, charts and slides: they sit on the
-    paper plate, and their white backgrounds blend into it, so they don't
-    glare in dark mode. `kind="photo"` for photographs: bare, rounded.
-  - `size`: `full` (column), `medium` (520px, most charts), `small` (340px,
-    simple diagrams). Size by how much detail the image holds, not by default.
-  - Several images go in one figure, side by side, each with an optional
-    short `label`. Don't stack two figures with no text between them.
-  - Captions are real text under the figure, numbered automatically. Crop
-    any caption baked into an image and write it as the caption instead.
+  - `kind="plate"` (default) for diagrams and charts: they sit on the paper
+    plate and their white backgrounds blend into it, so they don't glare in
+    dark mode. `kind="photo"` for photographs: bare, rounded.
+  - `size`: `full` (column), `medium` (520px), `small` (340px). Size by how
+    much detail the image holds.
+  - Several images go side by side in one figure, each with an optional short
+    `label`; give each a `weight` (its width at a shared height) when their
+    shapes differ, so they line up.
+  - `float="right"` lets the text wrap beside a small figure on wide screens
+    (it stacks on phones). Use it for one or two figures per post at most.
+- **`StepsFigure`**: the same pair of plots at each stage of processing, with
+  column heads and a stage name above each row.
+- **`Flow`**: a process as boxes joined by arrows; the last box is the result.
+  Stacks vertically on phones.
 - **`Attachment`**: a poster, paper or slide deck as a small linked card at
   the end, instead of a full-width image.
