@@ -135,15 +135,6 @@ const Wehab = () => {
 
       <h3>Phase 2: Nostril dominance detection with a microphone</h3>
 
-      <Figure
-        kind="photo"
-        float="right"
-        images={[
-          { src: img("v2/mic-side.png"), alt: "Side view of the chin strap with a lapel microphone under the nose" },
-          { src: img("v2/mic-front.png"), alt: "Front view of the chin strap and microphone" },
-        ]}
-        caption="The microphone rig, worn on a sleep apnea chin strap."
-      />
 
       <p>
         I attached an omnidirectional lapel microphone to a sleep apnea chin
@@ -152,6 +143,16 @@ const Wehab = () => {
         inhalation-exhalation sets timed at three seconds each, recorded them,
         and calculated the integrated loudness of each resulting audio file.
       </p>
+
+      <Figure
+        kind="photo"
+        size="medium"
+        images={[
+          { src: img("v2/mic-side.png"), alt: "Side view of the chin strap with a lapel microphone under the nose" },
+          { src: img("v2/mic-front.png"), alt: "Front view of the chin strap and microphone" },
+        ]}
+        caption="The microphone rig, worn on a sleep apnea chin strap."
+      />
 
       <LoudnessFlow />
 

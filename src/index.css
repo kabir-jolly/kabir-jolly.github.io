@@ -696,3 +696,7 @@ a.row-title:hover {
 .lf-head {
   fill: var(--accent);
 }
+
+.post-content .pf.lf {
+  margin: 32px 0 44px;
+}
