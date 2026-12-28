@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import ListRow from "./ListRow";
+import PixelHarbour from "./PixelHarbour";
 import ThemeToggle from "./ThemeToggle";
 import { experiences, projects } from "../data/content";
 import { postEntries } from "../data/posts";
@@ -11,7 +12,9 @@ const Portfolio = () => {
   const writing = postEntries.filter((post) => post.type === "writing");
 
   return (
-    <div className="page">
+    <>
+    <PixelHarbour />
+    <div className="page home-page">
       <header className="home-header">
         <div>
           <h1>Kabir Jolly</h1>
@@ -121,6 +124,7 @@ const Portfolio = () => {
         <a href="https://linkedin.com/in/kabirjolly" {...ext}>LinkedIn</a>
       </footer>
     </div>
+    </>
   );
 };
 

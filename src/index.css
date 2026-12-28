@@ -843,3 +843,22 @@ a.row-title:hover {
 .post-content .post-steps > li + li {
   margin-top: 0;
 }
+
+/* Home: the Lofoten harbour painting as a pixel-art band across the top of the window,
+   dissolving into the page (src/Components/PixelHarbour.tsx). Decorative only. */
+.home-banner {
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-banner canvas {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 17.5vw, 300px);
+  object-fit: cover;
+  object-position: center top;
+  image-rendering: pixelated;
+}
+.home-banner + .home-page {
+  padding-top: 8px;
+}
